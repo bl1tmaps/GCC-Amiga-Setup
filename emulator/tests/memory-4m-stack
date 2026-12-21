@@ -1,0 +1,26 @@
+FailAt 1000000
+Assign T: Test:tmp
+SetEnv TMPDIR T:
+Path GCC:bin ADD
+CD Test:
+C:CPU >Test:cpu.txt
+C:Avail >Test:avail-before.txt FLUSH
+Run >NIL: Test:memwatch Test:d1-gxx.mem Test:stop
+Test:runlog Test:d1-gxx 4000000 GCC:bin/g++ test.cpp -o dhi
+Echo >Test:stop x
+Wait 1
+C:Delete >NIL: Test:stop
+IF EXISTS Test:dhi
+  Test:runlog Test:d2-run 40000 Test:dhi
+EndIF
+Run >NIL: Test:memwatch Test:h1-gcc.mem Test:stop
+Test:runlog Test:h1-gcc 4000000 GCC:bin/gcc hello.c -o hello
+Echo >Test:stop x
+Wait 1
+C:Delete >NIL: Test:stop
+IF EXISTS Test:hello
+  Test:runlog Test:h2-run 40000 Test:hello
+EndIF
+C:Avail >Test:avail-after.txt FLUSH
+C:List Test: >Test:list.txt
+Echo done >Test:done

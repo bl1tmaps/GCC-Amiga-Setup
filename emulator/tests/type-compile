@@ -1,0 +1,29 @@
+FailAt 1000000
+Wait 4
+Test:typekeys 50 "CD Test:"
+Test:typekeys 20 "Type test.cpp"
+Test:typekeys 20 "g++ --version"
+Wait 3
+Test:typekeys 20 "g++ test.cpp -o hi"
+Lab w
+IF NOT EXISTS Test:hi
+  Wait 1
+  Skip BACK w
+EndIF
+Wait 8
+Test:typekeys 20 "hi"
+Wait 2
+Test:scrgrab Test:screen.raw
+Test:typekeys 20 "Test:logrun assign Assign GCC: EXISTS"
+Test:typekeys 50 "Test:logrun stack Stack"
+Test:typekeys 50 "Test:logrun path Path"
+Test:typekeys 50 "Test:logrun compile g++ test.cpp -o hi2"
+Lab x
+IF NOT EXISTS Test:compile.rc
+  Wait 1
+  Skip BACK x
+EndIF
+Wait 1
+Test:typekeys 20 "Test:logrun hi2 Test:hi2"
+Wait 2
+Echo done >Test:done

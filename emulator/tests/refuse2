@@ -1,0 +1,15 @@
+FailAt 1000000
+List SYS: ALL LFORMAT "%P%N %L" TO Test:before.txt
+CD Inst:
+Test:logrun lowdisk Execute Install-GCC RAM:GCC
+Test:logrun foreign Execute Install-GCC SYS:Devs
+Test:logrun nodisk Execute Install-GCC Nowhere:GCC
+Test:logrun nouninst Execute Install-GCC UNINSTALL
+Test:logrun nouninst2 Execute Install-GCC SYS:Devs UNINSTALL
+CD SYS:
+Test:logrun wrongcd Execute Inst:Install-GCC SYS:GCC
+Rename Inst:m68k-amigaos-gcc-16.2-rc28-m68k-amigaos.lha Inst:x
+CD Inst:
+Test:logrun noarchive Execute Install-GCC SYS:GCC
+List SYS: ALL LFORMAT "%P%N %L" TO Test:after.txt
+Echo done >Test:done

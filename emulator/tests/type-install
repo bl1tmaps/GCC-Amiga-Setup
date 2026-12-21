@@ -1,0 +1,18 @@
+FailAt 1000000
+Wait 4
+Test:typekeys 50 "CD Inst:"
+Test:typekeys 20 "Execute Install-GCC"
+Wait 3
+Test:typekeys 20 ""
+Wait 2
+Test:typekeys 20 "Echo >Test:finished ok"
+Lab w
+IF NOT EXISTS Test:finished
+  Wait 1
+  Skip BACK w
+EndIF
+Wait 1
+Test:scrgrab Test:screen.raw
+List SYS: ALL LFORMAT "%P%N %L" TO Test:after.txt
+Copy S:User-Startup Test:user-startup.txt
+Echo done >Test:done

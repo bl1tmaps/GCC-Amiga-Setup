@@ -1,0 +1,3 @@
+Run >NIL: Execute Test:bg
+Wait 1
+NewShell "CON:0/11/640/245/New Shell/CLOSE"

@@ -1,0 +1,173 @@
+.KEY DEST,UNINSTALL/S
+.BRA {
+.KET }
+; Install-GCC: puts GCC 16.2 on this Amiga. Kickstart 3.1, run from a Shell:
+;   CD <this drawer>
+;   Execute Install-GCC                      asks for the drawer
+;   Execute Install-GCC Work:GCC             installs there
+;   Execute Install-GCC UNINSTALL            removes it again
+; Return codes: 0 done, 5 done with something left to do, 20 stopped.
+
+FailAt 31
+; Codes with two meanings are kept in gccrc, because IF and EndIF reset the last return code.
+
+IF NOT EXISTS GCCSetup
+  Echo "ERROR: please CD to the drawer that holds Install-GCC first."
+  Quit 20
+EndIF
+
+IF "{UNINSTALL}" EQ "UNINSTALL"
+  Skip uninstall
+EndIF
+
+Echo "GCC 16.2 for AmigaOS 3.1"
+Echo ""
+
+GCCSetup CPU
+IF WARN
+  Echo "ERROR: this GCC needs a 68040 or 68060 with FPU. Nothing was installed."
+  Quit 20
+EndIF
+
+GCCSetup MEM 72 96
+Set gccrc $RC
+IF $gccrc GE 20 VAL
+  Echo "ERROR: GCC needs at least 72 MB of fast RAM, 128 MB is best. Nothing was installed."
+  Quit 20
+EndIF
+IF $gccrc EQ 5 VAL
+  Echo "WARNING: less than 96 MB of fast RAM. Small C++ programs only just fit."
+EndIF
+
+IF NOT EXISTS m68k-amigaos-gcc-16.2-rc28-m68k-amigaos.lha
+  Echo "ERROR: m68k-amigaos-gcc-16.2-rc28-m68k-amigaos.lha is not in this drawer. Nothing was installed."
+  Quit 20
+EndIF
+
+IF "{DEST}" EQ ""
+  GCCSetup ASKDEST gccdest SYS:GCC
+  Set gccrc $RC
+Else
+  GCCSetup SETDEST gccdest "{DEST}"
+  Set gccrc $RC
+EndIF
+IF $gccrc GE 5 VAL
+  Echo "Nothing was installed."
+  Quit 20
+EndIF
+Echo "Drawer: $gccdest"
+
+GCCSetup CHECKDEST "$gccdest"
+Set gccrc $RC
+IF $gccrc GE 20 VAL
+  Echo "Nothing was installed."
+  Quit 20
+EndIF
+IF $gccrc EQ 5 VAL
+  Echo "GCC is already here. Its files will be replaced."
+Else
+  GCCSetup SPACE "$gccdest" 300
+  IF WARN
+    Echo "ERROR: not enough free disk space. Nothing was installed."
+    Quit 20
+  EndIF
+EndIF
+
+; Can this disk hold long file names? Really create one and read it back.
+Set gcclong ""
+GCCSetup LONGNAMES "$gccdest"
+Set gccrc $RC
+IF $gccrc GE 20 VAL
+  Echo "Nothing was installed."
+  Quit 20
+EndIF
+IF $gccrc EQ 5 VAL
+  Echo "This disk cannot hold file names over 30 characters."
+  Echo "39 optional C++ headers (ext/pb_ds) will be left out. All else is complete."
+  Set gcclong "SKIPLONG"
+EndIF
+
+Echo "Unpacking. This takes a while..."
+GCCSetup UNPACK m68k-amigaos-gcc-16.2-rc28-m68k-amigaos.lha "$gccdest" $gcclong
+IF WARN
+  Echo "ERROR: unpacking stopped. Run Install-GCC again, or remove the files with:"
+  Echo "  Execute Install-GCC *"$gccdest*" UNINSTALL"
+  Quit 20
+EndIF
+
+Assign GCC: "$gccdest"
+IF WARN
+  Echo "ERROR: could not assign GCC:."
+  Quit 20
+EndIF
+Path >NIL: GCC:bin ADD
+GCCSetup ADDSTARTUP "$gccdest"
+IF WARN
+  Echo "ERROR: GCC is unpacked, but S:User-Startup could not be changed."
+  Quit 20
+EndIF
+
+Echo "Final check: compiling and running test.cpp..."
+g++ test.cpp -o T:gcc-check
+IF WARN
+  Echo "ERROR: GCC is installed, but it could not compile test.cpp."
+  Quit 20
+EndIF
+T:gcc-check >T:gcc-check.out
+IF WARN
+  Echo "ERROR: test.cpp was compiled, but the program failed."
+  Quit 20
+EndIF
+Type T:gcc-check.out
+GCCSetup SAME T:gcc-check.out test.expected
+IF WARN
+  Echo "ERROR: the program's output is not what it should be."
+  Quit 20
+EndIF
+C:Delete >NIL: T:gcc-check T:gcc-check.out
+Echo ""
+Echo "Done. GCC 16.2 works. After a reboot, g++ and gcc work in every new Shell."
+Quit 0
+
+Lab uninstall
+IF "{DEST}" EQ ""
+  Assign >NIL: GCC: EXISTS
+  IF WARN
+    Echo "ERROR: GCC: is not assigned. Name the drawer: Execute Install-GCC <drawer> UNINSTALL"
+    Quit 20
+  EndIF
+  GCCSetup SETDEST gccdest GCC:
+  Set gccrc $RC
+Else
+  GCCSetup SETDEST gccdest "{DEST}"
+  Set gccrc $RC
+EndIF
+IF $gccrc GE 5 VAL
+  Quit 20
+EndIF
+IF NOT EXISTS "$gccdest/GCC-Install.files"
+  Echo "ERROR: $gccdest has no GCC from Install-GCC. Nothing was removed."
+  Quit 20
+EndIF
+GCCSetup DELSTARTUP
+IF WARN
+  Echo "Nothing else was removed."
+  Quit 20
+EndIF
+Assign >NIL: GCC: EXISTS
+IF NOT WARN
+  Path >NIL: GCC:bin REMOVE
+  Assign GCC: REMOVE
+EndIF
+GCCSetup REMOVE "$gccdest"
+Set gccrc $RC
+IF $gccrc GE 20 VAL
+  Quit 20
+EndIF
+IF $gccrc EQ 5 VAL
+  Echo "The files are gone, but some drawers are in use or hold other files."
+  Echo "Reboot, then finish with: Execute Install-GCC *"$gccdest*" UNINSTALL"
+  Quit 5
+EndIF
+Echo "GCC 16.2 has been removed."
+Quit 0

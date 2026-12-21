@@ -1,0 +1,5 @@
+FailAt 1000000
+CD Test:
+Test:logrun compile g++ test.cpp -o hi2
+Test:logrun hi2 Test:hi2
+Echo done >Test:done

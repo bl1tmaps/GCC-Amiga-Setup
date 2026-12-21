@@ -1,0 +1,11 @@
+FailAt 1000000
+Echo >S:User-Startup "; my own line*NAssign Work: SYS:" NOLINE
+Copy S:User-Startup Test:orig.txt
+Inst:GCCSetup ADDSTARTUP System:GCC
+Inst:GCCSetup ADDSTARTUP System:GCC
+Copy S:User-Startup Test:twice.txt
+Copy S:User-Startup.before-gcc Test:backup.txt
+Inst:GCCSetup DELSTARTUP
+Copy S:User-Startup Test:removed.txt
+List S: >Test:s.txt
+Echo done >Test:done

@@ -1,0 +1,16 @@
+# AmigaOS files are copyrighted: never commit them
+*.rom
+*.ROM
+*.adf
+*.ADF
+*.hdf
+*.HDF
+emulator/local/
+
+# downloaded by scripts/fetch-gcc.sh (over the GitHub size limit)
+*.lha
+*.lha.part
+
+.DS_Store
+__pycache__/
+*.uaem

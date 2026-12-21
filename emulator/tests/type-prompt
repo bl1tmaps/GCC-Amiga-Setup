@@ -1,0 +1,8 @@
+Wait 4
+Test:typekeys 50 "CD Inst:"
+Test:typekeys 20 "Execute Install-GCC"
+Wait 3
+Test:typekeys 20 "RAM:GCC"
+Wait 3
+Test:scrgrab Test:screen.raw
+Echo done >Test:done

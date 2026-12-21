@@ -1,0 +1,6 @@
+FailAt 1000000
+CD Inst:
+Test:logrun nodisk Execute Install-GCC Nowhere:GCC
+Test:logrun badname Execute Install-GCC "SYS:a#?"
+Test:logrun nouninst3 Execute Install-GCC Nowhere:GCC UNINSTALL
+Echo done >Test:done

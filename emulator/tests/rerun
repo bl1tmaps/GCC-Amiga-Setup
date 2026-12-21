@@ -1,0 +1,6 @@
+FailAt 1000000
+CD Inst:
+Test:logrun rerun Execute Install-GCC SYS:GCC
+Type >Test:user-startup.txt S:User-Startup
+List SYS: ALL LFORMAT "%P%N %L" TO Test:after.txt
+Echo done >Test:done
