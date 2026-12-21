@@ -1,0 +1,16 @@
+FailAt 1000000
+CD Test:vibe
+Test:runlog Test:v1 4096 GCC:bin/g++ -O3 -m68040 -mhard-float -fomit-frame-pointer -mcrt=clib2 -isystem GCC:m68k-amigaos/ndk-include vibe.cpp -o Vibe
+Stack 131072
+Run >NIL: Test:fakecgx >Test:fakecgx.log
+Wait 2
+Run >NIL: Test:logrun vibe-run Vibe in.txt
+Wait 3
+Test:vdrag 59 13 122 13
+Test:vkeys 6 "\cc\d\cv\esave s5\n"
+Test:vdrag 59 13 122 13
+Test:vkeys 6 "\cx\esave s6\n\h3q\esave s7\n"
+Test:scrgrab Test:end.raw
+Test:vkeys 6 "\equit\n"
+Wait 2
+Echo done >Test:done

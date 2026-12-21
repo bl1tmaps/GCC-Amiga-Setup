@@ -1,7 +1,7 @@
 FailAt 1000000
 Wait 2
 Test:typekeys 50 "CD Test:vibe"
-Test:typekeys 20 "g++ -O3 -m68040 -fomit-frame-pointer -mcrt=clib2 -isystem GCC:m68k-amigaos/ndk-include vibe.cpp -o Vibe"
+Test:typekeys 20 "g++ -O3 -m68040 -mhard-float -fomit-frame-pointer -mcrt=clib2 -isystem GCC:m68k-amigaos/ndk-include vibe.cpp -o Vibe"
 Lab w
 IF NOT EXISTS Test:vibe/Vibe
   Wait 1
