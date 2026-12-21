@@ -22,6 +22,7 @@ Details: [install/README.md](install/README.md).
 | `install/` | The AmigaDOS install script, its helper with source, and the final check |
 | `scripts/fetch-gcc.sh` | Downloads the GCC archive and checks its sha256 |
 | `emulator/` | Builds a clean Workbench 3.1 disk image and runs the tests in FS-UAE |
+| `examples/vibe/` | The vibe editor compiled and running on the Amiga, with screenshots |
 | `docs/RESULTS.md` | What was measured and tested, and what was not |
 | `compiler/` | Submodule: [AmigaPorts/m68k-amigaos-gcc](https://github.com/AmigaPorts/m68k-amigaos-gcc) at tag **v16.2-rc28** (commit `e25e3fa31a7d08693ca1e6b087f60ef77732b86a`) |
 | `context.md`, `test.cpp` | The original goals and test program |

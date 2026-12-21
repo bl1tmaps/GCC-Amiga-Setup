@@ -1,0 +1,15 @@
+FailAt 1000000
+Wait 2
+Test:typekeys 50 "CD Test:vibe"
+Test:typekeys 20 "g++ -O3 -m68040 -fomit-frame-pointer -mcrt=clib2 -isystem GCC:m68k-amigaos/ndk-include vibe.cpp -o Vibe"
+Lab w
+IF NOT EXISTS Test:vibe/Vibe
+  Wait 1
+  Skip BACK w
+EndIF
+Wait 8
+Test:typekeys 20 "List Vibe"
+Wait 2
+Echo >Test:ready1 x
+Wait 4
+Echo done >Test:done

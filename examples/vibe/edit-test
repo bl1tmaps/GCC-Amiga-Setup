@@ -1,0 +1,27 @@
+FailAt 1000000
+CD Test:
+GCC:bin/gcc -O2 -m68040 -mcrt=nix20 -Wall fakecgx.c -o fakecgx
+CD Test:vibe
+Stack 131072
+Run >NIL: Test:fakecgx >Test:fakecgx.log
+Wait 2
+Run >NIL: Test:logrun vibe-run Vibe test.cpp
+Wait 5
+Test:vkeys 6 "// Typed in Vibe on AmigaOS 3.1!\n"
+Wait 1
+Test:scrgrab Test:typed.raw
+Echo >Test:ready1 x
+Wait 3
+Test:vkeys 8 "\esave\n"
+Wait 1
+Test:vkeys 8 "\ehelp\n"
+Wait 2
+Test:scrgrab Test:help.raw
+Echo >Test:ready2 x
+Wait 3
+Test:vkeys 8 " \equit\n"
+Wait 3
+Status >ENV:n COMMAND=Test:fakecgx
+Break $n
+Wait 2
+Echo done >Test:done
